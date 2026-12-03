@@ -58,8 +58,7 @@ p_violin <- ggplot(top4_rows, aes(x = `Geno&Micro`, y = count)) +
 ggsave("results/top4_genes_violin.svg", plot = p_violin, width = 8, height = 6)
 ggsave("results/top4_genes_violin.png", plot = p_violin, width = 8, height = 6, dpi = 300)
 
-# 5b. log-log mean-variance plot across all genes; variance = mean lin
-e
+# 5b. log-log mean-variance plot across all genes; variance = mean line
 pos_stats <- filter(gene_stats, mean > 0, variance > 0)
 
 p_mv <- ggplot(pos_stats, aes(x = mean, y = variance)) +
