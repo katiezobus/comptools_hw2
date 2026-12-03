@@ -19,5 +19,5 @@ Copied `Stickle_RNAseq.tsv` from `/Users/katiezobus/Library/CloudStorage/OneDriv
 ## Reproducibility
 
 1. Copy `Stickle_RNAseq.tsv` to `data/Stickle_RNAseq.tsv`
-2. Run `python3 scripts/analyze_stickleback.py` from the root (`~/hw2`)
+2. Run `Rscript scripts/analyze_stickleback.R` from the root (`~/hw2`)
 3. Render `report.qmd` cleanly with `quarto render report.qmd`
