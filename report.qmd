@@ -29,8 +29,8 @@ This analysis looks at expression counts across `r n_fish` stickleback fish and 
 
 In @fig-violin, the violin plots and points show how counts are distributed across genotype and microbiota groups for `r top4_text`. Across all `r n_genes` genes, @fig-meanvar plots variance against mean count on log scales relative to the Poisson expectation where variance equals the mean.
 
-$$\mathrm{Pr}(Y = k) = \frac{e^{-\mu}\mu^{k}}{k!}$$
-{#eq-poisson}
+$$\mathrm{Pr}(Y = k) = \frac{e^{-\mu}\mu^{k}}{k!}
+$$ {#eq-poisson}
 
 For a Poisson distribution (@eq-poisson), the variance equals the mean $\mu$. Point above the dashed line in @fig-meanvar show overdispersion in the count data.
 

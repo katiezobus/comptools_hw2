@@ -110,8 +110,9 @@ window.Quarto = {
 <h1>Overview and Results</h1>
 <p>This analysis looks at expression counts across 80 stickleback fish and 600 genes across two host genotypes and two microbiota treatments. I chose the four genes with the highest overall variance (Gene174, Gene212, Gene280, Gene483) because they show the largest expression differences across fish.</p>
 <p>In <a href="#fig-violin" class="quarto-xref">Figure&nbsp;1</a>, the violin plots and points show how counts are distributed across genotype and microbiota groups for Gene174, Gene212, Gene280, Gene483. Across all 600 genes, <a href="#fig-meanvar" class="quarto-xref">Figure&nbsp;2</a> plots variance against mean count on log scales relative to the Poisson expectation where variance equals the mean.</p>
-<p><span class="math display">\[\mathrm{Pr}(Y = k) = \frac{e^{-\mu}\mu^{k}}{k!}\]</span> {#eq-poisson}</p>
-<p>For a Poisson distribution (<strong>?@eq-poisson</strong>), the variance equals the mean <span class="math inline">\(\mu\)</span>. Point above the dashed line in <a href="#fig-meanvar" class="quarto-xref">Figure&nbsp;2</a> show overdispersion in the count data.</p>
+<p><span id="eq-poisson"><span class="math display">\[\mathrm{Pr}(Y = k) = \frac{e^{-\mu}\mu^{k}}{k!}
+\tag{1}\]</span></span></p>
+<p>For a Poisson distribution (<a href="#eq-poisson" class="quarto-xref">Equation&nbsp;1</a>), the variance equals the mean <span class="math inline">\(\mu\)</span>. Point above the dashed line in <a href="#fig-meanvar" class="quarto-xref">Figure&nbsp;2</a> show overdispersion in the count data.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-violin" class="quarto-float quarto-figure quarto-figure-center anchored">
