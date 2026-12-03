@@ -1,0 +1,55 @@
+---
+title: "Stickleback RNA-seq Exploratory Analysis"
+author: "Katie Zobus"
+format: html
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(readr)
+library(dplyr)
+
+wide <- read_tsv("data/Stickle_RNAseq.tsv")
+id_cols <- c("Individual", "Genotype", "Microbiota", "Geno&Micro")
+gene_cols <- setdiff(names(wide), id_cols)
+
+n_fish <- nrow(wide)
+n_genes <- length(gene_cols)
+
+group_summary <- read_csv("results/top4_genes_group_summary.csv")
+top4_genes <- unique(group_summary$gene)
+top4_text <- paste(top4_genes, collapse = ", ")
+```
+
+# Overview and Results
+
+This analysis looks at expression counts across `r n_fish` stickleback fish and `r n_genes` genes across two host genotypes and two microbiota treatments. I chose the four genes with the highest overall variance (`r top4_text`) because they show the largest expression differences across fish.
+
+In @fig-violin, the violin plots and points show how counts are distributed across genotype and microbiota groups for `r top4_text`. Across all `r n_genes` genes, @fig-meanvar plots variance against mean count on log scales relative to the Poisson expectation where variance equals the mean.
+
+$$\mathrm{Pr}(Y = k) = \frac{e^{-\mu}\mu^{k}}{k!}$$
+{#eq-poisson}
+
+For a Poisson distribution (@eq-poisson), the variance equals the mean $\mu$. Point above the dashed line in @fig-meanvar show overdispersion in the count data.
+
+```{r}
+#| label: fig-violin
+#| echo: false
+#| fig-cap: "Violin and point distributions of counts across genotype and microbiota groups for the four highest-variance genes."
+
+knitr::include_graphics("results/top4_genes_violin.png")
+```
+
+```{r}
+#| label: fig-meanvar
+#| echo: false
+#| fig-cap: "Mean versus variance on log10 axes for all stickleback genes, with a dashed line where variance equals the mean."
+
+knitr::include_graphics("results/mean_variance_log.png")
+```
+
+## Methods
+
+This analysis ran locally in `~/hw2` on Katie's macbook  using `scripts/analyze_stickleback.R`. It was then rendered to HTML with Quarto. The project repo is available at [https://github.com/katiezobus/comptools_hw2](https://github.com/katiezobus/comptools_hw2).
