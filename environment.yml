@@ -1,0 +1,12 @@
+name: comptools_hw2
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - r-base
+  - r-readr
+  - r-tidyr
+  - r-dplyr
+  - r-ggplot2
+  - quarto
