@@ -1,5 +1,5 @@
 ---
-title: "Stickleback RNA-seq Exploratory Analysis"
+title: "Stickleback RNA-seq Analysis"
 author: "Katie Zobus"
 format: html
 ---
